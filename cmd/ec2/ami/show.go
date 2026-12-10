@@ -6,7 +6,6 @@ import (
 
 	"github.com/harleymckenzie/asc/internal/service/ec2"
 	ascTypes "github.com/harleymckenzie/asc/internal/service/ec2/types"
-	"github.com/harleymckenzie/asc/internal/shared/awsutil"
 	"github.com/harleymckenzie/asc/internal/shared/cmdutil"
 	"github.com/harleymckenzie/asc/internal/shared/tablewriter"
 	"github.com/spf13/cobra"
@@ -97,10 +96,7 @@ func ShowEC2AMI(cmd *cobra.Command, arg string) error {
 		table.Options.MaxColumnWidth = 50
 	}
 	table.AddSections(tablewriter.BuildSections(fields, layout))
-	tags, err := awsutil.PopulateTagFields(image[0].Tags)
-	if err != nil {
-		return fmt.Errorf("unable to retrieve tags from instance: %w", err)
-	}
+	tags := tablewriter.TagFields(image[0].Tags)
 	table.AddSection(tablewriter.BuildSection("Tags", tags, tablewriter.Horizontal))
 
 	table.Render()

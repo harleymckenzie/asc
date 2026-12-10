@@ -5,7 +5,6 @@ package snapshot
 import (
 	"fmt"
 
-	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
 	"github.com/harleymckenzie/asc/internal/service/rds"
 	ascTypes "github.com/harleymckenzie/asc/internal/service/rds/types"
@@ -111,23 +110,8 @@ func ShowRDSSnapshot(cmd *cobra.Command, name string) error {
 	}
 
 	table.AddSections(tablewriter.BuildSections(fields, layout))
-	table.AddSection(tablewriter.BuildSection("Tags", populateSnapshotTagFields(tagList), tablewriter.Horizontal))
+	table.AddSection(tablewriter.BuildSection("Tags", tablewriter.TagFields(tagList), tablewriter.Horizontal))
 
 	table.Render()
 	return nil
-}
-
-// populateSnapshotTagFields converts RDS tags to tablewriter fields.
-func populateSnapshotTagFields(tags []types.Tag) []tablewriter.Field {
-	var fields []tablewriter.Field
-	for _, tag := range tags {
-		if tag.Key != nil && tag.Value != nil {
-			fields = append(fields, tablewriter.Field{
-				Category: "Tag",
-				Name:     aws.ToString(tag.Key),
-				Value:    aws.ToString(tag.Value),
-			})
-		}
-	}
-	return fields
 }

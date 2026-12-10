@@ -124,7 +124,7 @@ func showAccount(cmd *cobra.Command, svc *organizations.OrganizationsService, ac
 		return fmt.Errorf("list tags: %w", err)
 	}
 	if len(tags) > 0 {
-		table.AddSection(tablewriter.BuildSection("Tags", populateTagFields(tags), tablewriter.Horizontal))
+		table.AddSection(tablewriter.BuildSection("Tags", tablewriter.TagFields(tags), tablewriter.Horizontal))
 	}
 
 	table.Render()
@@ -196,23 +196,9 @@ func showOU(cmd *cobra.Command, svc *organizations.OrganizationsService, ouID st
 		return fmt.Errorf("list tags: %w", err)
 	}
 	if len(tags) > 0 {
-		table.AddSection(tablewriter.BuildSection("Tags", populateTagFields(tags), tablewriter.Horizontal))
+		table.AddSection(tablewriter.BuildSection("Tags", tablewriter.TagFields(tags), tablewriter.Horizontal))
 	}
 
 	table.Render()
 	return nil
-}
-
-// populateTagFields converts Organizations tags to tablewriter fields.
-func populateTagFields(tags []types.Tag) []tablewriter.Field {
-	var fields []tablewriter.Field
-	for _, tag := range tags {
-		if tag.Key != nil && tag.Value != nil {
-			fields = append(fields, tablewriter.Field{
-				Name:  aws.ToString(tag.Key),
-				Value: aws.ToString(tag.Value),
-			})
-		}
-	}
-	return fields
 }

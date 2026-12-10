@@ -6,7 +6,6 @@ import (
 
 	"github.com/harleymckenzie/asc/internal/service/ec2"
 	ascTypes "github.com/harleymckenzie/asc/internal/service/ec2/types"
-	"github.com/harleymckenzie/asc/internal/shared/awsutil"
 	"github.com/harleymckenzie/asc/internal/shared/cmdutil"
 	"github.com/harleymckenzie/asc/internal/shared/tablewriter"
 	"github.com/spf13/cobra"
@@ -94,10 +93,7 @@ func ShowEC2Snapshot(cmd *cobra.Command, arg string) error {
 		layout = tablewriter.Grid
 	}
 	table.AddSections(tablewriter.BuildSections(fields, layout))
-	tags, err := awsutil.PopulateTagFields(snapshots[0].Tags)
-	if err != nil {
-		return fmt.Errorf("unable to retrieve tags from snapshot: %w", err)
-	}
+	tags := tablewriter.TagFields(snapshots[0].Tags)
 	table.AddSection(tablewriter.BuildSection("Tags", tags, tablewriter.Horizontal))
 
 	table.Render()

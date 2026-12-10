@@ -4,7 +4,6 @@ import (
 	"fmt"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
-	efsTypes "github.com/aws/aws-sdk-go-v2/service/efs/types"
 	"github.com/harleymckenzie/asc/internal/service/efs"
 	"github.com/harleymckenzie/asc/internal/shared/cmdutil"
 	"github.com/harleymckenzie/asc/internal/shared/tablewriter"
@@ -83,23 +82,9 @@ func ShowFileSystem(cmd *cobra.Command, fileSystemID string) error {
 	}
 
 	table.AddSections(tablewriter.BuildSections(fields, layout))
-	tags := populateEFSTagFields(fs.Tags)
+	tags := tablewriter.TagFields(fs.Tags)
 	table.AddSection(tablewriter.BuildSection("Tags", tags, tablewriter.Horizontal))
 
 	table.Render()
 	return nil
-}
-
-func populateEFSTagFields(tags []efsTypes.Tag) []tablewriter.Field {
-	var fields []tablewriter.Field
-	for _, tag := range tags {
-		if tag.Key != nil && tag.Value != nil {
-			fields = append(fields, tablewriter.Field{
-				Category: "Tag",
-				Name:     aws.ToString(tag.Key),
-				Value:    aws.ToString(tag.Value),
-			})
-		}
-	}
-	return fields
 }

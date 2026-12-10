@@ -3,6 +3,7 @@ package cmd
 import (
 	"github.com/harleymckenzie/asc/cmd/asg"
 	"github.com/harleymckenzie/asc/cmd/cloudformation"
+	"github.com/harleymckenzie/asc/cmd/dynamodb"
 	"github.com/harleymckenzie/asc/cmd/ec2"
 	"github.com/harleymckenzie/asc/cmd/ecs"
 	"github.com/harleymckenzie/asc/cmd/efs"
@@ -24,7 +25,7 @@ import (
 var (
 	Profile string     // AWS profile to use for authentication
 	Region  string     // AWS region to operate in
-	Version = "0.10.0" // Current version of the application
+	Version = "0.11.0" // Current version of the application
 )
 
 // NewRootCmd creates and configures the root command for the AWS Simple CLI
@@ -43,6 +44,7 @@ func NewRootCmd() *cobra.Command {
 	// Add service commands
 	cmd.AddCommand(asg.NewASGRootCmd())
 	cmd.AddCommand(cloudformation.NewCloudFormationRootCmd())
+	cmd.AddCommand(dynamodb.NewDynamoDBRootCmd())
 	cmd.AddCommand(ec2.NewEC2RootCmd())
 	cmd.AddCommand(ecs.NewECSRootCmd())
 	cmd.AddCommand(efs.NewEFSRootCmd())

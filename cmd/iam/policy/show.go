@@ -4,7 +4,6 @@ import (
 	"fmt"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
-	iamTypes "github.com/aws/aws-sdk-go-v2/service/iam/types"
 	"github.com/harleymckenzie/asc/internal/service/iam"
 	"github.com/harleymckenzie/asc/internal/shared/cmdutil"
 	"github.com/harleymckenzie/asc/internal/shared/tablewriter"
@@ -76,23 +75,9 @@ func ShowPolicy(cmd *cobra.Command, identifier string) error {
 
 	table.AddSections(tablewriter.BuildSections(fields, layout))
 
-	tags := populateIAMTagFields(p.Tags)
+	tags := tablewriter.TagFields(p.Tags)
 	table.AddSection(tablewriter.BuildSection("Tags", tags, tablewriter.Horizontal))
 
 	table.Render()
 	return nil
-}
-
-func populateIAMTagFields(tags []iamTypes.Tag) []tablewriter.Field {
-	var fields []tablewriter.Field
-	for _, tag := range tags {
-		if tag.Key != nil && tag.Value != nil {
-			fields = append(fields, tablewriter.Field{
-				Category: "Tag",
-				Name:     aws.ToString(tag.Key),
-				Value:    aws.ToString(tag.Value),
-			})
-		}
-	}
-	return fields
 }

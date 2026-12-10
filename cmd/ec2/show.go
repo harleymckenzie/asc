@@ -10,7 +10,6 @@ import (
 	"github.com/harleymckenzie/asc/cmd/ec2/snapshot"
 	"github.com/harleymckenzie/asc/cmd/ec2/volume"
 	"github.com/harleymckenzie/asc/internal/service/ec2"
-	"github.com/harleymckenzie/asc/internal/shared/awsutil"
 	"github.com/harleymckenzie/asc/internal/shared/cmdutil"
 	"github.com/harleymckenzie/asc/internal/shared/tablewriter"
 	"github.com/spf13/cobra"
@@ -113,10 +112,7 @@ func ShowEC2Instance(cmd *cobra.Command, args []string) error {
 		layout = tablewriter.Grid
 	}
 	table.AddSections(tablewriter.BuildSections(fields, layout))
-	tags, err := awsutil.PopulateTagFields(instance[0].Tags)
-	if err != nil {
-		return fmt.Errorf("unable to retrieve tags from instance: %w", err)
-	}
+	tags := tablewriter.TagFields(instance[0].Tags)
 	table.AddSection(tablewriter.BuildSection("Tags", tags, tablewriter.Horizontal))
 
 	table.Render()

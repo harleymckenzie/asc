@@ -5,7 +5,6 @@ import (
 
 	"github.com/harleymckenzie/asc/internal/service/vpc"
 	ascTypes "github.com/harleymckenzie/asc/internal/service/vpc/types"
-	"github.com/harleymckenzie/asc/internal/shared/awsutil"
 	"github.com/harleymckenzie/asc/internal/shared/cmdutil"
 	"github.com/harleymckenzie/asc/internal/shared/tablewriter"
 	"github.com/spf13/cobra"
@@ -89,10 +88,7 @@ func ShowNatGateway(cmd *cobra.Command, id string) error {
 	}
 
 	table.AddSections(tablewriter.BuildSections(fields, layout))
-	tags, err := awsutil.PopulateTagFields(nat.Tags)
-	if err != nil {
-		return fmt.Errorf("unable to retrieve tags: %w", err)
-	}
+	tags := tablewriter.TagFields(nat.Tags)
 	table.AddSection(tablewriter.BuildSection("Tags", tags, tablewriter.Horizontal))
 
 	table.Render()

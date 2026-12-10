@@ -6,7 +6,6 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	"github.com/harleymckenzie/asc/internal/service/vpc"
 	ascTypes "github.com/harleymckenzie/asc/internal/service/vpc/types"
-	"github.com/harleymckenzie/asc/internal/shared/awsutil"
 	"github.com/harleymckenzie/asc/internal/shared/cmdutil"
 	"github.com/harleymckenzie/asc/internal/shared/tablewriter"
 	"github.com/spf13/cobra"
@@ -109,10 +108,7 @@ func showVPC(cmd *cobra.Command, id string) error {
 	}
 	table.AddSections(tablewriter.BuildSections(fields, layout))
 
-	tags, err := awsutil.PopulateTagFields(v.Tags)
-	if err != nil {
-		return fmt.Errorf("unable to retrieve tags from VPC: %w", err)
-	}
+	tags := tablewriter.TagFields(v.Tags)
 	table.AddSection(tablewriter.BuildSection("Tags", tags, tablewriter.Horizontal))
 
 	table.Render()

@@ -4,7 +4,6 @@ import (
 	"fmt"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
-	"github.com/aws/aws-sdk-go-v2/service/ecs/types"
 	"github.com/harleymckenzie/asc/internal/service/ecs"
 	ascTypes "github.com/harleymckenzie/asc/internal/service/ecs/types"
 	"github.com/harleymckenzie/asc/internal/shared/cmdutil"
@@ -99,27 +98,9 @@ func ShowService(cmd *cobra.Command, serviceName string) error {
 
 	table.AddSections(tablewriter.BuildSections(fields, layout))
 
-	tags, err := populateECSTagFields(service.Tags)
-	if err != nil {
-		return fmt.Errorf("unable to retrieve tags: %w", err)
-	}
+	tags := tablewriter.TagFields(service.Tags)
 	table.AddSection(tablewriter.BuildSection("Tags", tags, tablewriter.Horizontal))
 
 	table.Render()
 	return nil
-}
-
-// populateECSTagFields converts ECS tags to tablewriter fields
-func populateECSTagFields(tags []types.Tag) ([]tablewriter.Field, error) {
-	var fields []tablewriter.Field
-	for _, tag := range tags {
-		if tag.Key != nil && tag.Value != nil {
-			fields = append(fields, tablewriter.Field{
-				Category: "Tag",
-				Name:     aws.ToString(tag.Key),
-				Value:    aws.ToString(tag.Value),
-			})
-		}
-	}
-	return fields, nil
 }

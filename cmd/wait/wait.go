@@ -25,6 +25,7 @@ Supports protocol-style URIs to identify the service and resource type:
   rds://my-database                      RDS instance
   rds://cluster/my-cluster               RDS cluster
   cf://my-stack                          CloudFormation stack
+  dynamodb://my-table                    DynamoDB table
   elasticache://my-cluster               ElastiCache cluster
   elb://my-lb                            ELB load balancer
   vpc://nat-gateway/nat-xxx              VPC NAT gateway

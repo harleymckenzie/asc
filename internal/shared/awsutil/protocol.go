@@ -56,6 +56,12 @@ var services = map[string]serviceConfig{
 			"stack": {},
 		},
 	},
+	"dynamodb": {
+		DefaultType: "table",
+		ResourceTypes: map[string]resourceTypeConfig{
+			"table": {},
+		},
+	},
 	"elasticache": {
 		DefaultType: "cluster",
 		ResourceTypes: map[string]resourceTypeConfig{
@@ -91,6 +97,7 @@ var services = map[string]serviceConfig{
 //   - "rds://my-database"                  → RDS instance (default type)
 //   - "rds://cluster/my-cluster"           → RDS cluster
 //   - "cf://my-stack"                      → CloudFormation stack
+//   - "dynamodb://my-table"                → DynamoDB table
 //   - "elasticache://my-cluster"           → ElastiCache cluster
 //   - "elb://my-lb"                        → ELB load balancer
 //   - "vpc://nat-gateway/nat-xxx"          → VPC NAT gateway

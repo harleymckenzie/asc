@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/harleymckenzie/asc/internal/service/cloudformation"
+	"github.com/harleymckenzie/asc/internal/service/dynamodb"
 	"github.com/harleymckenzie/asc/internal/service/ec2"
 	"github.com/harleymckenzie/asc/internal/service/ecs"
 	"github.com/harleymckenzie/asc/internal/service/elasticache"
@@ -57,6 +58,17 @@ func init() {
 		return func(ctx context.Context) (string, error) {
 			return svc.GetStackStatus(ctx, uri.Resource)
 		}, cloudformation.IsTerminalStackStatus, nil
+	})
+
+	// DynamoDB
+	RegisterHandler("dynamodb/table", func(ctx context.Context, profile, region string, uri *awsutil.ResourceURI) (func(ctx context.Context) (string, error), func(string) bool, error) {
+		svc, err := dynamodb.NewDynamoDBService(ctx, profile, region)
+		if err != nil {
+			return nil, nil, err
+		}
+		return func(ctx context.Context) (string, error) {
+			return svc.GetTableStatus(ctx, uri.Resource)
+		}, dynamodb.IsTerminalTableState, nil
 	})
 
 	// ElastiCache
